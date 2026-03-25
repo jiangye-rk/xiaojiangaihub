@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: xiaojiang-ai
+  ai:
+    ollama:
+      chat:
+        model: deepseek-r1:7b
+
+    openai:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode
+      api-key: sk-6f02be52f65642fe856d3fa3e8565078
+      chat:
+        enabled: true
+        options:
+          model: qwen-plus # 尝试使用 qwen-plus，支持工具调用
+          temperature: 0.8
+      embedding:
+        options:
+          model: text-embedding-v3
+          dimensions: 1024
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/itheima?serverTimezone=Asia/Shanghai&useSSL=false&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&transformedBitIsBoolean=true&tinyInt1isBit=false&allowPublicKeyRetrieval=true&allowMultiQueries=true&useServerPrepStmts=false
+    username: root
+    password: 123456
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: debug
+    com.itxiaojiang.ai.: debug
