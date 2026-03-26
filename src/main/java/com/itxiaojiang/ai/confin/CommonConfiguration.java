@@ -9,10 +9,14 @@ import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.memory.ChatMemoryRepository;
 import org.springframework.ai.chat.memory.InMemoryChatMemoryRepository;
 import org.springframework.ai.chat.memory.MessageWindowChatMemory;
+import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.ollama.OllamaChatModel;
 import org.springframework.ai.openai.OpenAiChatModel;
+import org.springframework.ai.openai.OpenAiEmbeddingModel;
 import org.springframework.ai.tool.ToolCallback;
 import org.springframework.ai.tool.method.MethodToolCallbackProvider;
+import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.ai.vectorstore.SimpleVectorStore;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -74,6 +78,11 @@ public class CommonConfiguration {
                         MessageChatMemoryAdvisor.builder(chatMemory).build(), // CHAT MEMORY
                         new SimpleLoggerAdvisor())
                 .defaultToolCallbacks(courseToolCallbacks)
+                .build();
+    }
+    @Bean
+    public VectorStore vectorStore(EmbeddingModel embeddingModel){
+        return SimpleVectorStore.builder(embeddingModel)
                 .build();
     }
 
