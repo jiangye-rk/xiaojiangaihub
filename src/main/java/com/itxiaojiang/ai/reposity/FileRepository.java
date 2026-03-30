@@ -1,6 +1,6 @@
 package com.itxiaojiang.ai.reposity;
 import org.springframework.core.io.Resource;
-public interface FileRespository {
+public interface FileRepository {
   /*
   * 保存文件,还要记录chatId与文件的映射关系
      * @param chatId 会话id

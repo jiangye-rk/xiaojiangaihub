@@ -23,6 +23,10 @@ spring:
     url: jdbc:mysql://localhost:3306/itheima?serverTimezone=Asia/Shanghai&useSSL=false&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&transformedBitIsBoolean=true&tinyInt1isBit=false&allowPublicKeyRetrieval=true&allowMultiQueries=true&useServerPrepStmts=false
     username: root
     password: 123456
+  servlet:
+    multipart:
+      max-file-size:20MB
+      max-request-size:30MB
 logging:
   level:
     org.springframework.ai.chat.client.advisor: debug
